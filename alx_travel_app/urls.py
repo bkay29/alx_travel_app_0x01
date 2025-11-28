@@ -1,5 +1,3 @@
-
-
 from django.contrib import admin
 from django.urls import path, include, re_path
 from rest_framework import permissions
@@ -18,12 +16,17 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/listings/", include("alx_travel_app.listings.urls")),  # include app URLs
+
+    # Correct REST API path
+    path("api/", include("alx_travel_app.listings.urls")),  
+
     # swagger json/yaml
     re_path(r"^swagger(?P<format>\.json|\.yaml)$",
             schema_view.without_ui(cache_timeout=0), name="schema-json"),
+
     # swagger UI
     path("swagger/", schema_view.with_ui("swagger", cache_timeout=0), name="schema-swagger-ui"),
-    # redoc UI (optional)
+
+    # redoc UI
     path("redoc/", schema_view.with_ui("redoc", cache_timeout=0), name="schema-redoc"),
 ]
